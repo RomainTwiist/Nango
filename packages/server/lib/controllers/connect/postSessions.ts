@@ -35,8 +35,7 @@ export const bodySchema = z
                         authorization_params: z.record(z.string(), z.string()).optional(),
                         connection_config: z
                             .looseObject({
-                                oauth_scopes_override: z.string().optional(),
-                                webhook_url: webhookUrlSchema
+                                oauth_scopes_override: z.string().optional()
                             })
                             .optional()
                     })
@@ -51,6 +50,7 @@ export const bodySchema = z
                 })
             )
             .optional(),
+        webhook_url_override: webhookUrlSchema,
         tags: connectionTagsSchema.optional()
     })
     .strict();
@@ -212,6 +212,7 @@ export async function generateSession(res: Response<any, Required<RequestLocals>
                 : null,
             operationId: logCtx.id,
             overrides: body.overrides || null,
+            webhookUrlOverride: body.webhook_url_override || null,
             endUser,
             tags
         });
